@@ -160,29 +160,58 @@ export const ALL_MATCHES: Match[] = [
   // ── ROUND OF 32 ────────────────────────────────────────────────────────────
   mk('R1','R32','r32',undefined,'Jun 28','2026-06-28','TBD','BC Place','Vancouver','Canada','🇨🇦','South Africa','🇿🇦','completed',1,0),
   mk('R2','R32','r32',undefined,'Jun 29','2026-06-29','TBD','AT&T Stadium','Dallas','Brazil','🇧🇷','Japan','🇯🇵','completed',2,1),
-  // Germany won 4-2 on penalties (regular time 1-1)
+  // Paraguay won 4-3 on penalties (regular time 1-1 AET)
   mk('R3','R32','r32',undefined,'Jun 29','2026-06-29','TBD','Lumen Field','Seattle','Germany','🇩🇪','Paraguay','🇵🇾','completed',1,1),
-  // Morocco won 3-1 on penalties (regular time 1-1)
+  // Morocco won 3-1 on penalties (regular time 1-1 AET)
   mk('R4','R32','r32',undefined,'Jun 29','2026-06-29','TBD','MetLife Stadium','New York / NJ','Netherlands','🇳🇱','Morocco','🇲🇦','completed',1,1),
   mk('R5','R32','r32',undefined,'Jun 30','2026-06-30','TBD','Hard Rock Stadium','Miami','Norway','🇳🇴',"Côte d'Ivoire",'🇨🇮','completed',2,1),
   mk('R6','R32','r32',undefined,'Jun 30','2026-06-30','TBD','SoFi Stadium','Los Angeles','France','🇫🇷','Sweden','🇸🇪','completed',3,0),
   mk('R7','R32','r32',undefined,'Jun 30','2026-06-30','TBD','Estadio Azteca','Mexico City','Mexico','🇲🇽','Ecuador','🇪🇨','completed',2,0),
   mk('R8','R32','r32',undefined,'Jul 1','2026-07-01','TBD','Wembley-alt','London','England','🏴󠁧󠁢󠁥󠁮󠁧󠁿','DR Congo','🇨🇩','completed',2,1),
-  mk('R9','R32','r32',undefined,'Jul 1','2026-07-01','TBD','NRG Stadium','Houston','Belgium','🇧🇪','Senegal','🇸🇳','upcoming'),
-  mk('R10','R32','r32',undefined,'Jul 1','2026-07-01','TBD','Mercedes-Benz Stadium','Atlanta','United States','🇺🇸','Bosnia & Herzegovina','🇧🇦','upcoming'),
-  mk('R11','R32','r32',undefined,'Jul 2','2026-07-02','TBD','Estadio Akron','Guadalajara','Spain','🇪🇸','Austria','🇦🇹','upcoming'),
-  mk('R12','R32','r32',undefined,'Jul 2','2026-07-02','TBD','Gillette Stadium','Boston','Portugal','🇵🇹','Croatia','🇭🇷','upcoming'),
-  mk('R13','R32','r32',undefined,'Jul 2','2026-07-02','TBD','BMO Field','Toronto','Switzerland','🇨🇭','Algeria','🇩🇿','upcoming'),
-  mk('R14','R32','r32',undefined,'Jul 3','2026-07-03','TBD','Lincoln Financial Field','Philadelphia','Australia','🇦🇺','Egypt','🇪🇬','upcoming'),
-  mk('R15','R32','r32',undefined,'Jul 3','2026-07-03','TBD',"Levi's Stadium",'San Francisco Bay Area','Argentina','🇦🇷','Cabo Verde','🇨🇻','upcoming'),
-  mk('R16','R32','r32',undefined,'Jul 3','2026-07-03','TBD','Arrowhead Stadium','Kansas City','Colombia','🇨🇴','Ghana','🇬🇭','upcoming'),
+  mk('R9','R32','r32',undefined,'Jul 1','2026-07-01','TBD','NRG Stadium','Houston','Belgium','🇧🇪','Senegal','🇸🇳','completed',3,2),
+  mk('R10','R32','r32',undefined,'Jul 1','2026-07-01','TBD','Mercedes-Benz Stadium','Atlanta','United States','🇺🇸','Bosnia & Herzegovina','🇧🇦','completed',2,0),
+  mk('R11','R32','r32',undefined,'Jul 2','2026-07-02','TBD','Estadio Akron','Guadalajara','Spain','🇪🇸','Austria','🇦🇹','completed',3,0),
+  mk('R12','R32','r32',undefined,'Jul 2','2026-07-02','TBD','Gillette Stadium','Boston','Portugal','🇵🇹','Croatia','🇭🇷','completed',2,1),
+  mk('R13','R32','r32',undefined,'Jul 2','2026-07-02','TBD','BMO Field','Toronto','Switzerland','🇨🇭','Algeria','🇩🇿','completed',2,0),
+  // Egypt won 4-2 on penalties (regular time 0-0 AET)
+  mk('R14','R32','r32',undefined,'Jul 3','2026-07-03','TBD','Lincoln Financial Field','Philadelphia','Australia','🇦🇺','Egypt','🇪🇬','completed',0,0),
+  mk('R15','R32','r32',undefined,'Jul 3','2026-07-03','TBD',"Levi's Stadium",'San Francisco Bay Area','Argentina','🇦🇷','Cabo Verde','🇨🇻','completed',3,2),
+  mk('R16','R32','r32',undefined,'Jul 3','2026-07-03','TBD','Arrowhead Stadium','Kansas City','Colombia','🇨🇴','Ghana','🇬🇭','completed',1,0),
+
+  // ── ROUND OF 16 ────────────────────────────────────────────────────────────
+  mk('RL1','R16','r16',undefined,'Jul 4','2026-07-04','TBD','MetLife Stadium','New York / NJ','Paraguay','🇵🇾','France','🇫🇷','completed',0,1),
+  mk('RL2','R16','r16',undefined,'Jul 4','2026-07-04','TBD','SoFi Stadium','Los Angeles','Canada','🇨🇦','Morocco','🇲🇦','completed',0,3),
+  mk('RL3','R16','r16',undefined,'Jul 5','2026-07-05','TBD','AT&T Stadium','Dallas','Portugal','🇵🇹','Spain','🇪🇸','completed',0,1),
+  mk('RL4','R16','r16',undefined,'Jul 5','2026-07-05','TBD','Lumen Field','Seattle','United States','🇺🇸','Belgium','🇧🇪','completed',1,4),
+  mk('RL5','R16','r16',undefined,'Jul 6','2026-07-06','TBD','Hard Rock Stadium','Miami','Brazil','🇧🇷','Norway','🇳🇴','completed',1,2),
+  mk('RL6','R16','r16',undefined,'Jul 6','2026-07-06','TBD','Arrowhead Stadium','Kansas City','Mexico','🇲🇽','England','🏴󠁧󠁢󠁥󠁮󠁧󠁿','completed',2,3),
+  mk('RL7','R16','r16',undefined,'Jul 7','2026-07-07','TBD','NRG Stadium','Houston','Argentina','🇦🇷','Egypt','🇪🇬','completed',3,2),
+  // Switzerland won 4-3 on penalties (0-0 AET)
+  mk('RL8','R16','r16',undefined,'Jul 7','2026-07-07','TBD','Mercedes-Benz Stadium','Atlanta','Switzerland','🇨🇭','Colombia','🇨🇴','completed',0,0),
+
+  // ── QUARTER-FINALS ─────────────────────────────────────────────────────────
+  mk('QF1','QF','qf',undefined,'Jul 9','2026-07-09','TBD','Lumen Field','Seattle','France','🇫🇷','Morocco','🇲🇦','completed',2,0),
+  mk('QF2','QF','qf',undefined,'Jul 10','2026-07-10','TBD','MetLife Stadium','New York / NJ','Spain','🇪🇸','Belgium','🇧🇪','completed',2,1),
+  mk('QF3','QF','qf',undefined,'Jul 11','2026-07-11','TBD','AT&T Stadium','Dallas','Norway','🇳🇴','England','🏴󠁧󠁢󠁥󠁮󠁧󠁿','completed',1,2),
+  mk('QF4','QF','qf',undefined,'Jul 12','2026-07-12','TBD','SoFi Stadium','Los Angeles','Argentina','🇦🇷','Switzerland','🇨🇭','completed',3,1),
+
+  // ── SEMI-FINALS ────────────────────────────────────────────────────────────
+  mk('SF1','SF','sf',undefined,'Jul 14','2026-07-14','TBD','AT&T Stadium','Dallas','France','🇫🇷','Spain','🇪🇸','completed',0,2),
+  mk('SF2','SF','sf',undefined,'Jul 15','2026-07-15','TBD','MetLife Stadium','New York / NJ','England','🏴󠁧󠁢󠁥󠁮󠁧󠁿','Argentina','🇦🇷','completed',1,2),
+
+  // ── FINAL ──────────────────────────────────────────────────────────────────
+  mk('FIN','F','final',undefined,'Jul 19','2026-07-19','TBD','MetLife Stadium','New York / NJ','Spain','🇪🇸','Argentina','🇦🇷','completed',1,0),
 ];
 
 // Set penalty shootout scores for matches that went to penalties
-// R3: Germany won 4-2 on penalties after 1-1 draw
-ALL_MATCHES.find(m => m.id === 'R3')!.penScore = [4, 2];
-// R4: Morocco won 3-1 on penalties after 1-1 draw
-ALL_MATCHES.find(m => m.id === 'R4')!.penScore = [3, 1];
+// R3: Paraguay won 4-3 on penalties after 1-1 draw (Germany=home, Paraguay=away)
+ALL_MATCHES.find(m => m.id === 'R3')!.penScore = [3, 4];
+// R4: Morocco won 3-1 on penalties after 1-1 draw (Netherlands=home, Morocco=away)
+ALL_MATCHES.find(m => m.id === 'R4')!.penScore = [1, 3];
+// R14: Egypt won 4-2 on penalties after 0-0 draw (Australia=home, Egypt=away)
+ALL_MATCHES.find(m => m.id === 'R14')!.penScore = [2, 4];
+// RL8: Switzerland won 4-3 on penalties after 0-0 draw
+ALL_MATCHES.find(m => m.id === 'RL8')!.penScore = [4, 3];
 
 // ── Knockout placeholder slots ────────────────────────────────────────────────
 export const KNOCKOUT_ROUNDS = [

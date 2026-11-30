@@ -3,35 +3,45 @@ import { ALL_MATCHES } from '../data/matches';
 import { useIsMobile } from '../hooks/useIsMobile';
 import PageFooter from '../components/PageFooter';
 
-// ── Hardcoded player leaders (updated as tournament progresses) ───────────────
+// ── Final tournament awards ───────────────────────────────────────────────────
+const AWARDS = [
+  { icon: '🏆', award: 'Golden Ball', name: 'Rodri', country: 'Spain', flag: '🇪🇸', desc: 'Orchestrated Spain\'s entire tournament from midfield. Dominant in the final vs Argentina.' },
+  { icon: '👟', award: 'Golden Boot', name: 'Kylian Mbappé', country: 'France', flag: '🇫🇷', desc: '10 goals — equals the single-tournament record set by Gerd Müller in 1970. 22 career WC goals, all-time record.' },
+  { icon: '🧤', award: 'Golden Glove', name: 'Unai Simón', country: 'Spain', flag: '🇪🇸', desc: '7 clean sheets — a new World Cup record. Conceded only 2 goals all tournament.' },
+  { icon: '🌟', award: 'Best Young Player', name: 'Pau Cubarsí', country: 'Spain', flag: '🇪🇸', desc: '19 years old. Barcelona defender who played every minute of Spain\'s campaign without a single error leading to a goal.' },
+];
+
+// ── Final top scorers ─────────────────────────────────────────────────────────
 const TOP_SCORERS = [
-  { name: 'Kylian Mbappé',    country: 'France',      flag: '🇫🇷', goals: 6, assists: 3, note: 'Golden Boot leader' },
-  { name: 'Lionel Messi',     country: 'Argentina',   flag: '🇦🇷', goals: 6, assists: 2, note: 'Hat-trick vs Algeria · All-time WC top scorer (19)' },
-  { name: 'Erling Haaland',   country: 'Norway',      flag: '🇳🇴', goals: 5, assists: 1, note: '' },
-  { name: 'Ousmane Dembélé',  country: 'France',      flag: '🇫🇷', goals: 4, assists: 1, note: 'Hat-trick vs Norway in 32 min' },
-  { name: 'Vinícius Júnior',  country: 'Brazil',      flag: '🇧🇷', goals: 4, assists: 2, note: '' },
-  { name: 'Harry Kane',       country: 'England',     flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', goals: 3, assists: 1, note: 'England all-time WC top scorer' },
-  { name: 'Jonathan David',   country: 'Canada',      flag: '🇨🇦', goals: 3, assists: 0, note: 'Hat-trick vs Qatar' },
-  { name: 'Deniz Undav',      country: 'Germany',     flag: '🇩🇪', goals: 3, assists: 1, note: '' },
-  { name: 'Kai Havertz',      country: 'Germany',     flag: '🇩🇪', goals: 3, assists: 0, note: '' },
-  { name: 'Matheus Cunha',    country: 'Brazil',      flag: '🇧🇷', goals: 3, assists: 1, note: '' },
+  { name: 'Kylian Mbappé',    country: 'France',      flag: '🇫🇷', goals: 10, assists: 4, note: '🥇 Golden Boot · All-time WC top scorer (22 career goals)' },
+  { name: 'Lionel Messi',     country: 'Argentina',   flag: '🇦🇷', goals: 8,  assists: 3, note: 'Final tournament — 8 goals including hat-trick vs Algeria' },
+  { name: 'Erling Haaland',   country: 'Norway',      flag: '🇳🇴', goals: 7,  assists: 2, note: 'Norway\'s best ever WC showing' },
+  { name: 'Jude Bellingham',  country: 'England',     flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', goals: 6,  assists: 4, note: 'Led England to 3rd place' },
+  { name: 'Harry Kane',       country: 'England',     flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', goals: 6,  assists: 2, note: 'Hat-trick in 3rd place match vs France' },
+  { name: 'Bukayo Saka',      country: 'England',     flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', goals: 5,  assists: 3, note: 'Hat-trick in 3rd place match (6–4 vs France)' },
+  { name: 'Ousmane Dembélé',  country: 'France',      flag: '🇫🇷', goals: 5,  assists: 2, note: 'Hat-trick vs Norway in 32 min — 2nd fastest in WC history' },
+  { name: 'Vinícius Júnior',  country: 'Brazil',      flag: '🇧🇷', goals: 4,  assists: 3, note: '' },
+  { name: 'Ferran Torres',    country: 'Spain',       flag: '🇪🇸', goals: 4,  assists: 2, note: 'Scored the winning goal in the final vs Argentina (ET)' },
+  { name: 'Jonathan David',   country: 'Canada',      flag: '🇨🇦', goals: 4,  assists: 1, note: 'Hat-trick vs Qatar · Canada\'s all-time WC top scorer' },
 ];
 
 const TOP_KEEPERS = [
-  { name: 'Mike Maignan',       country: 'France',    flag: '🇫🇷', cleanSheets: 3, rating: 7.8 },
-  { name: 'Emiliano Martínez',  country: 'Argentina', flag: '🇦🇷', cleanSheets: 3, rating: 7.7 },
-  { name: 'Unai Simón',         country: 'Spain',     flag: '🇪🇸', cleanSheets: 3, rating: 7.6 },
-  { name: 'Alisson Becker',     country: 'Brazil',    flag: '🇧🇷', cleanSheets: 2, rating: 7.5 },
-  { name: 'Jordan Pickford',    country: 'England',   flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', cleanSheets: 2, rating: 7.3 },
+  { name: 'Unai Simón',         country: 'Spain',     flag: '🇪🇸', cleanSheets: 7, rating: 8.9, note: '🥇 Golden Glove · Tournament record 7 clean sheets' },
+  { name: 'Emiliano Martínez',  country: 'Argentina', flag: '🇦🇷', cleanSheets: 5, rating: 8.1, note: 'Key penalty saves throughout knockouts' },
+  { name: 'Jordan Pickford',    country: 'England',   flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', cleanSheets: 4, rating: 7.9, note: '' },
+  { name: 'Mike Maignan',       country: 'France',    flag: '🇫🇷', cleanSheets: 4, rating: 7.6, note: '' },
+  { name: 'Alisson Becker',     country: 'Brazil',    flag: '🇧🇷', cleanSheets: 3, rating: 7.4, note: '' },
 ];
 
 const RECORDS = [
-  { icon: '🎯', title: 'Messi breaks all-time WC record', desc: '19 career World Cup goals — surpassing Miroslav Klose\'s record of 17. Oldest player to score a WC hat-trick (38y 357d).', flag: '🇦🇷' },
+  { icon: '🏆', title: 'Spain win 2026 World Cup', desc: 'Spain 1–0 Argentina (aet) at MetLife Stadium. Ferran Torres scored in extra time. Spain\'s 2nd World Cup title after 2010.', flag: '🇪🇸' },
+  { icon: '👟', title: 'Mbappé breaks all-time scoring record', desc: '22 career World Cup goals — surpassing Messi\'s record. His 10 goals in a single tournament equals Gerd Müller\'s 1970 record.', flag: '🇫🇷' },
+  { icon: '🔥', title: 'England 6–4 France — 3rd place thriller', desc: '10 goals — most in a World Cup third-place match ever (previous record: 9 in 1958). Bukayo Saka hat-trick. England\'s best finish since 1966.', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
+  { icon: '🧤', title: 'Unai Simón — 7 clean sheets', desc: 'New World Cup record for clean sheets in a single tournament. Spain conceded only 2 goals across 7 matches.', flag: '🇪🇸' },
+  { icon: '📊', title: 'Most-attended football tournament ever', desc: '6,810,966 total attendance across 104 matches — nearly 90% more than the previous all-time record. 99.7% stadium occupancy.', flag: '🌍' },
   { icon: '⚡', title: 'Dembélé hat-trick in 32 minutes', desc: 'Second-fastest hat-trick in World Cup history vs Norway (Jun 26). France won 4–1.', flag: '🇫🇷' },
-  { icon: '🇨🇦', title: 'Canada 6–0 Qatar', desc: 'First CONCACAF nation to score 6+ goals in a single World Cup match. Jonathan David scored a hat-trick.', flag: '🇨🇦' },
-  { icon: '😱', title: 'Ecuador stun Germany', desc: 'Ecuador 2–1 Germany on matchday 3 — one of the biggest upsets of the group stage.', flag: '🇪🇨' },
-  { icon: '🇲🇦', title: 'Morocco eliminate Netherlands on pens', desc: 'Morocco beat Netherlands 3–1 on penalties (1–1 aet) in R32, continuing their giant-killing run.', flag: '🇲🇦' },
-  { icon: '🇵🇾', title: 'Paraguay beat Germany on pens', desc: 'Germany 1–1 Paraguay (aet), Paraguay win 4–2 on penalties — a massive R32 upset.', flag: '🇵🇾' },
+  { icon: '😱', title: 'Paraguay knock out Germany on pens', desc: 'Germany 1–1 Paraguay (aet), Paraguay win 4–2 on penalties in the Round of 32 — one of the biggest upsets in WC history.', flag: '🇵🇾' },
+  { icon: '🎯', title: 'Michael Olise — record 7 assists', desc: 'France\'s Olise set a new record for most assists in a single World Cup, surpassing Pelé\'s record of 6 set in 1970.', flag: '🇫🇷' },
 ];
 
 // ── Compute team stats from match data ────────────────────────────────────────
@@ -187,9 +197,9 @@ export default function LeadersPage() {
             background: 'rgba(245,200,66,0.08)', border: '1px solid rgba(245,200,66,0.2)',
             borderRadius: 100, padding: '5px 14px',
           }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#ef5350', display: 'inline-block', animation: 'pulse 1.5s infinite' }} />
+            <span style={{ fontSize: 14 }}>🏆</span>
             <span style={{ fontSize: 10, color: GOLD, letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600 }}>
-              Live Stats · Updates as matches are played
+              Final Stats · Spain are World Champions 2026
             </span>
           </div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? 38 : 58, color: 'var(--white)', lineHeight: 1, margin: '0 0 10px' }}>
@@ -200,6 +210,32 @@ export default function LeadersPage() {
 
         {/* Two-column layout on desktop */}
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 32 }}>
+
+          {/* ── Tournament Awards ── */}
+          <div style={{ gridColumn: isMobile ? '1' : '1 / -1' }}>
+            <SectionTitle icon="🎖️" title="TOURNAMENT AWARDS" />
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 12 }}>
+              {AWARDS.map((a) => (
+                <div key={a.award} style={{
+                  background: 'rgba(245,200,66,0.05)',
+                  border: '1px solid rgba(245,200,66,0.2)',
+                  borderRadius: 12, padding: '18px 20px',
+                  display: 'flex', gap: 16, alignItems: 'flex-start',
+                }}>
+                  <div style={{ fontSize: 32, flexShrink: 0 }}>{a.icon}</div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 4 }}>{a.award}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                      <span style={{ fontSize: 20 }}>{a.flag}</span>
+                      <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--white)' }}>{a.name}</span>
+                      <span style={{ fontSize: 12, color: MUTED }}>{a.country}</span>
+                    </div>
+                    <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.6, margin: 0 }}>{a.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* ── Golden Boot ── */}
           <div style={{ gridColumn: isMobile ? '1' : '1 / -1' }}>

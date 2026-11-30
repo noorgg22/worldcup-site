@@ -197,10 +197,10 @@ export const WC_STATS: Record<string, WCStat> = {
   },
   // ── Group H ──────────────────────────────────────────────────────────────────
   'Spain': {
-    name: 'Spain', titles: 1, titleYears: '2010',
+    name: 'Spain', titles: 2, titleYears: '2010, 2026',
     // 1934,1950,1962,1966,1978,1982,1986,1990,1994,1998,2002,2006,2010,2014,2018,2022,2026
-    finals: 1, semis: 4,
-    appearances: 17, bestResult: '🏆 Champions (2010)',
+    finals: 2, semis: 5,
+    appearances: 17, bestResult: '🏆 Champions — 2 times (2010, 2026)',
     group: 'H', confederation: 'UEFA',
   },
   'Cape Verde': {
@@ -225,9 +225,9 @@ export const WC_STATS: Record<string, WCStat> = {
   'France': {
     name: 'France', titles: 2, titleYears: '1998, 2018',
     // Finals: 1998 (won), 2006 (lost), 2018 (won), 2022 (lost) = 4 finals
-    // Semis: 1958,1982,1986,1998,2006,2018,2022 = 7 semi-final appearances
-    finals: 4, semis: 7,
-    appearances: 16, bestResult: '🏆 Champions — 2 times',
+    // Semis: 1958,1982,1986,1998,2006,2018,2022,2026 = 8 semi-final appearances
+    finals: 4, semis: 8,
+    appearances: 16, bestResult: '🏆 Champions — 2 times · 4th Place 2026 (Mbappé Golden Boot)',
     group: 'I', confederation: 'UEFA',
   },
   'Senegal': {
@@ -252,8 +252,8 @@ export const WC_STATS: Record<string, WCStat> = {
   'Argentina': {
     name: 'Argentina', titles: 3, titleYears: '1978, 1986, 2022',
     // 1930,1934,1958,1962,1966,1974,1978,1982,1986,1990,1994,1998,2002,2006,2010,2014,2018,2022,2026
-    finals: 6, semis: 8,
-    appearances: 19, bestResult: '🏆 Champions — 3 times',
+    finals: 7, semis: 9,
+    appearances: 19, bestResult: '🏆 Champions — 3 times · Runner-Up 2026',
     group: 'J', confederation: 'CONMEBOL',
   },
   'Algeria': {
@@ -303,8 +303,8 @@ export const WC_STATS: Record<string, WCStat> = {
   'England': {
     name: 'England', titles: 1, titleYears: '1966',
     // 1950,1954,1958,1962,1966,1970,1982,1986,1990,1998,2002,2006,2010,2014,2018,2022,2026
-    finals: 1, semis: 3,
-    appearances: 17, bestResult: '🏆 Champions (1966)',
+    finals: 1, semis: 4,
+    appearances: 17, bestResult: '🏆 Champions (1966) · 3rd Place 2026 — best finish since 1966',
     group: 'L', confederation: 'UEFA',
   },
   'Croatia': {

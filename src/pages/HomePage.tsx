@@ -213,12 +213,20 @@ export default function HomePage({ onNav, onVenue, onHistory, onCountryClick }: 
             </div>
           ) : (
             <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 40,
-              background: 'rgba(239,83,80,0.12)', border: '1px solid rgba(239,83,80,0.3)',
-              borderRadius: 100, padding: '10px 20px',
+              display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 40,
+              background: 'rgba(245,200,66,0.1)', border: '1px solid rgba(245,200,66,0.35)',
+              borderRadius: 100, padding: '12px 24px',
+              animation: 'pulse-gold 2.5s ease-in-out infinite',
             }}>
-              <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef5350', animation: 'pulse-gold 1.5s infinite' }} />
-              <span style={{ color: '#ef5350', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 13 }}>Live Now</span>
+              <span style={{ fontSize: 20, animation: 'shimmer 2s ease-in-out infinite' }}>🏆</span>
+              <span style={{
+                fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: 14,
+                background: 'linear-gradient(90deg, #f5c842 0%, #fff8c0 45%, #f5c842 100%)',
+                backgroundSize: '200% auto',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+                animation: 'shimmer 2.5s linear infinite',
+              }}>Spain — 2026 World Champions</span>
+              <span style={{ fontSize: 20 }}>🇪🇸</span>
             </div>
           )}
 
